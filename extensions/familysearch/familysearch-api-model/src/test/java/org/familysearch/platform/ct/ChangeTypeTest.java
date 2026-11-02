@@ -223,12 +223,6 @@ class ChangeTypeTest {
     testChangeType( "Association Source Reference Added", ChangeType.ADD_ASSOCIATION_SOURCE_REFERENCE );
     testChangeType( "Association Source Reference Changed", ChangeType.EDIT_ASSOCIATION_SOURCE_REFERENCE );
     testChangeType( "Association Source Reference Removed", ChangeType.DELETE_ASSOCIATION_SOURCE_REFERENCE );
-    testChangeType( "Association Discussion Reference Added", ChangeType.ADD_ASSOCIATION_DISCUSSION_REFERENCE );
-    testChangeType( "Association Discussion Reference Changed", ChangeType.EDIT_ASSOCIATION_DISCUSSION_REFERENCE );
-    testChangeType( "Association Discussion Reference Removed", ChangeType.DELETE_ASSOCIATION_DISCUSSION_REFERENCE );
-    testChangeType( "Association Evidence Reference Added", ChangeType.ADD_ASSOCIATION_EVIDENCE_REFERENCE );
-    testChangeType( "Association Evidence Reference Changed", ChangeType.EDIT_ASSOCIATION_EVIDENCE_REFERENCE );
-    testChangeType( "Association Evidence Reference Removed", ChangeType.DELETE_ASSOCIATION_EVIDENCE_REFERENCE );
     testChangeType( "Association Note Added", ChangeType.ADD_ASSOCIATION_NOTE );
     testChangeType( "Association Note Changed", ChangeType.EDIT_ASSOCIATION_NOTE );
     testChangeType( "Association Note Removed", ChangeType.DELETE_ASSOCIATION_NOTE );
@@ -252,12 +246,6 @@ class ChangeTypeTest {
     assertTriple( ChangeType.ADD_ASSOCIATION_SOURCE_REFERENCE, ChangeOperation.Create, ChangeObjectType.SourceReference, ChangeObjectModifier.Association );
     assertTriple( ChangeType.EDIT_ASSOCIATION_SOURCE_REFERENCE, ChangeOperation.Update, ChangeObjectType.SourceReference, ChangeObjectModifier.Association );
     assertTriple( ChangeType.DELETE_ASSOCIATION_SOURCE_REFERENCE, ChangeOperation.Delete, ChangeObjectType.SourceReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.ADD_ASSOCIATION_DISCUSSION_REFERENCE, ChangeOperation.Create, ChangeObjectType.DiscussionReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.EDIT_ASSOCIATION_DISCUSSION_REFERENCE, ChangeOperation.Update, ChangeObjectType.DiscussionReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.DELETE_ASSOCIATION_DISCUSSION_REFERENCE, ChangeOperation.Delete, ChangeObjectType.DiscussionReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.ADD_ASSOCIATION_EVIDENCE_REFERENCE, ChangeOperation.Create, ChangeObjectType.EvidenceReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.EDIT_ASSOCIATION_EVIDENCE_REFERENCE, ChangeOperation.Update, ChangeObjectType.EvidenceReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.DELETE_ASSOCIATION_EVIDENCE_REFERENCE, ChangeOperation.Delete, ChangeObjectType.EvidenceReference, ChangeObjectModifier.Association );
     assertTriple( ChangeType.ADD_ASSOCIATION_NOTE, ChangeOperation.Create, ChangeObjectType.Note, ChangeObjectModifier.Association );
     assertTriple( ChangeType.EDIT_ASSOCIATION_NOTE, ChangeOperation.Update, ChangeObjectType.Note, ChangeObjectModifier.Association );
     assertTriple( ChangeType.DELETE_ASSOCIATION_NOTE, ChangeOperation.Delete, ChangeObjectType.Note, ChangeObjectModifier.Association );
