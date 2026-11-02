@@ -26,6 +26,12 @@ import org.gedcomx.rt.json.JsonElementWrapper;
  * The FamilySearch-proprietary model for an association between two persons. It can be added as an extension element to a plain
  * {@link org.gedcomx.Gedcomx} and serializes with the same "associations" JSON key and fs:association XML element that
  * {@link org.familysearch.platform.FamilySearchPlatform#getAssociations()} uses.
+ * <p>
+ * Writing needs no setup, and JAXB contexts that include {@code FamilySearchPlatform} pick this class up through
+ * {@code @XmlSeeAlso}. A Jackson reader that reads content as plain {@code Gedcomx} must register it, with
+ * {@code GedcomJacksonModule.createJsonMapper(..., Association.class)} or
+ * {@code GedcomNamespaceManager.registerKnownJsonType(Association.class)}. Without that, {@code associations} is silently
+ * dropped, because {@code registerKnownJsonType} does not follow {@code @XmlSeeAlso}.
  */
 @XmlRootElement ( name = "association" )
 @JsonElementWrapper ( name = "associations" )

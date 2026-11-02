@@ -69,6 +69,7 @@ class AssociationTest {
 
   @Test
   void xmlUsesAssociationElementInFamilySearchNamespace() throws Exception {
+    // Including FamilySearchPlatform brings Association into the context through @XmlSeeAlso; the production XML writer relies on this.
     JAXBContext context = JAXBContext.newInstance(Gedcomx.class, FamilySearchPlatform.class);
     StringWriter out = new StringWriter();
     context.createMarshaller().marshal(gedcomxWithAssociation(), out);
