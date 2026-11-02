@@ -31,6 +31,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import org.familysearch.platform.artifacts.ArtifactMetadata;
+import org.familysearch.platform.ct.Association;
 import org.familysearch.platform.ct.ChangeInfo;
 import org.familysearch.platform.ct.ChildAndParentsRelationship;
 import org.familysearch.platform.ct.DiscussionReference;
@@ -101,7 +102,7 @@ import org.gedcomx.types.RelationshipType;
 @XmlSeeAlso ( {DiscussionReference.class, Tag.class, ChangeInfo.class, MatchInfo.class, FeedbackInfo.class, FieldInfo.class,
                PersonInfo.class, SearchInfo.class, PlaceDescriptionInfo.class, org.familysearch.platform.Error.class, ArtifactMetadata.class, Group.class,
                Tree.class, Ordinance.class, OrdinanceRollup.class, OrdinanceSummary.class, NameFormInfo.class, AlternatePlaceReference.class,
-               AlternateDate.class} )
+               AlternateDate.class, Association.class} )
 @JsonInclude ( JsonInclude.Include.NON_NULL )
 @Schema(description = "The FamilySearch data types define serialization formats that are specific to the FamilySearch developer platform. These data formats " +
     "are extensions of the [GEDCOM X](http://gedcomx.org) media types and provide concepts and data types that are specific to FamilySearch and therefore " +
