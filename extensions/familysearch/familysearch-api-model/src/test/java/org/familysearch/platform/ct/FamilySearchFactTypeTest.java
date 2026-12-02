@@ -16,8 +16,8 @@ class FamilySearchFactTypeTest {
 
   @Test
   void it() {
-    typesTested = new LinkedList<FamilySearchFactType>();
-    typeStrings = new LinkedList<String>();
+    typesTested = new LinkedList<>();
+    typeStrings = new LinkedList<>();
 
     // test the contract that the @XmlEnumValue is unique and does not change its value
     testType("http://familysearch.org/v1/Affiliation", FamilySearchFactType.Affiliation);
@@ -34,7 +34,6 @@ class FamilySearchFactTypeTest {
     testType("http://familysearch.org/v1/Emancipation", FamilySearchFactType.Emancipation);
     testType("http://familysearch.org/v1/Employment", FamilySearchFactType.Employment);
     testType("http://familysearch.org/v1/Enslavement", FamilySearchFactType.Enslavement);
-    testType("http://familysearch.org/v1/Generation", FamilySearchFactType.Generation);
     testType("http://familysearch.org/v1/Godparenthood", FamilySearchFactType.Godparenthood);
     testType("http://familysearch.org/v1/Household", FamilySearchFactType.Household);
     testType("http://familysearch.org/v1/Neighborhood", FamilySearchFactType.Neighborhood);

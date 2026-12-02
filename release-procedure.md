@@ -47,6 +47,8 @@ Make sure the project builds and that all of your changes are checked in.
 Make sure all pull requests that should be in the release are merged.
 
 > ⚠️ **Use Java 17.** Both the `3.x.x` and `4.x.x` release lines are built with Java 17.
+>
+> ⚠️ **Use Maven 3.9.x.** Maven 3.10.x causes release failures. If your default Maven is 3.10.x, switch to 3.9.x before running the release commands. The build enforces this — a release attempted with 3.10.x will fail immediately with a clear error.
 
 ### 2. Custom settings file
 

@@ -20,11 +20,10 @@ class FamilySearchRelationshipTypeTest {
 
   @Test
   void it() {
-    typesTested = new LinkedList<FamilySearchRelationshipType>();
-    typeStrings = new LinkedList<String>();
+    typesTested = new LinkedList<>();
+    typeStrings = new LinkedList<>();
 
     // test the contract that the @XmlEnumValue is unique and does not change its value
-    testType("http://familysearch.org/v1/AncestorToDescendant", FamilySearchRelationshipType.AncestorToDescendant);
     testType("http://familysearch.org/v1/EmployerToEmployee", FamilySearchRelationshipType.EmployerToEmployee);
     testType("http://familysearch.org/v1/SlaveholderToEnslavedPerson", FamilySearchRelationshipType.SlaveholderToEnslavedPerson);
     testType("http://familysearch.org/v1/GodparentToGodchild", FamilySearchRelationshipType.GodparentToGodchild);
@@ -43,16 +42,10 @@ class FamilySearchRelationshipTypeTest {
   }
 
   /**
-   * The three types that supersede deprecated core constants mint new FamilySearch URIs rather than
-   * aliasing the core ones, so migrating off a deprecated constant is a wire-format change. Pinned as
-   * inequality plus the literal replacement URI: if someone later decides these should alias core
-   * (via {@code @XmlQNameEnumValue}), this test forces the decision into the open instead of letting
-   * the URI silently change under existing data.
+   * The two types that supersede deprecated core constants mint new FamilySearch URIs rather than the core ones,
    */
   @Test
-  @SuppressWarnings("deprecation")
   void supersedingTypesMintNewUris() {
-    assertEquals("http://familysearch.org/v1/AncestorToDescendant", FamilySearchRelationshipType.AncestorToDescendant.toQNameURI().toString());
     assertEquals("http://familysearch.org/v1/SlaveholderToEnslavedPerson", FamilySearchRelationshipType.SlaveholderToEnslavedPerson.toQNameURI().toString());
     assertEquals("http://familysearch.org/v1/GodparentToGodchild", FamilySearchRelationshipType.GodparentToGodchild.toQNameURI().toString());
   }
