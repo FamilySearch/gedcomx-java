@@ -34,8 +34,9 @@ import org.gedcomx.rt.EnumURIMap;
 )
 public enum FamilySearchRelationshipType implements ControlledVocabulary {
 
-  @JsonProperty(value = "http://familysearch.org/v1/AncestorToDescendant")
-  AncestorToDescendant,
+  // Ancestor to Descendant is not supported.
+  //@JsonProperty(value = "http://familysearch.org/v1/AncestorToDescendant")
+  //AncestorToDescendant,
 
   @JsonProperty(value = "http://familysearch.org/v1/EmployerToEmployee")
   EmployerToEmployee,

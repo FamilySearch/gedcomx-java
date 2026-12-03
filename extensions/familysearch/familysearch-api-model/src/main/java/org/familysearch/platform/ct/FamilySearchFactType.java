@@ -111,10 +111,11 @@ public enum FamilySearchFactType implements ControlledVocabulary {
    */
   Enslavement,
 
-  /**
-   * Association fact type: The generation distance between two related persons.
-   */
-  Generation,
+  // Ancestor to Descendant is not supported. A Generation fact is only allowed on Ancestor to Descendant so it will never be used.
+  ///**
+  // * Association fact type: The generation distance between two related persons.
+  // */
+  //Generation,
 
   /**
    * Association fact type: A godparent relationship between two persons.
