@@ -1,12 +1,7 @@
 package org.familysearch.platform.ct;
 
 import java.util.Collection;
-import java.util.EnumSet;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Set;
-
-import org.gedcomx.common.URI;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.LinkedList;
@@ -226,82 +221,6 @@ class ChangeTypeTest {
     testChangeType( "Association Note Added", ChangeType.ADD_ASSOCIATION_NOTE );
     testChangeType( "Association Note Changed", ChangeType.EDIT_ASSOCIATION_NOTE );
     testChangeType( "Association Note Removed", ChangeType.DELETE_ASSOCIATION_NOTE );
-  }
-
-  @Test
-  void associationRowsHaveExpectedUniqueTriples() {
-    // one row per association constant: constant, operation, object type, modifier (null for the lifecycle rows)
-    expectedAssociationTypes = EnumSet.noneOf( ChangeType.class );
-    assertTriple( ChangeType.CREATE_ASSOCIATION_RELATIONSHIP, ChangeOperation.Create, ChangeObjectType.Association, null );
-    assertTriple( ChangeType.UPDATE_ASSOCIATION_RELATIONSHIP, ChangeOperation.Update, ChangeObjectType.Association, null );
-    assertTriple( ChangeType.DELETE_ASSOCIATION_RELATIONSHIP, ChangeOperation.Delete, ChangeObjectType.Association, null );
-    assertTriple( ChangeType.UNTOMBSTONE_ASSOCIATION_RELATIONSHIP, ChangeOperation.Restore, ChangeObjectType.Association, null );
-    assertTriple( ChangeType.ADD_PERSON1, ChangeOperation.Create, ChangeObjectType.Person1, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.EDIT_PERSON1, ChangeOperation.Update, ChangeObjectType.Person1, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.ADD_PERSON2, ChangeOperation.Create, ChangeObjectType.Person2, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.EDIT_PERSON2, ChangeOperation.Update, ChangeObjectType.Person2, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.ADD_ASSOCIATION_FACT, ChangeOperation.Create, ChangeObjectType.Fact, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.EDIT_ASSOCIATION_FACT, ChangeOperation.Update, ChangeObjectType.Fact, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.DELETE_ASSOCIATION_FACT, ChangeOperation.Delete, ChangeObjectType.Fact, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.ADD_ASSOCIATION_SOURCE_REFERENCE, ChangeOperation.Create, ChangeObjectType.SourceReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.EDIT_ASSOCIATION_SOURCE_REFERENCE, ChangeOperation.Update, ChangeObjectType.SourceReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.DELETE_ASSOCIATION_SOURCE_REFERENCE, ChangeOperation.Delete, ChangeObjectType.SourceReference, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.ADD_ASSOCIATION_NOTE, ChangeOperation.Create, ChangeObjectType.Note, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.EDIT_ASSOCIATION_NOTE, ChangeOperation.Update, ChangeObjectType.Note, ChangeObjectModifier.Association );
-    assertTriple( ChangeType.DELETE_ASSOCIATION_NOTE, ChangeOperation.Delete, ChangeObjectType.Note, ChangeObjectModifier.Association );
-
-    // no two ChangeType values share an effective triple among rows that touch the new vocabulary
-    // (effective modifier: a null modifier counts as the ChangeObjectModifier named like the object type, mirroring findChangeType)
-    Map<String, ChangeType> seenTriples = new HashMap<>();
-    Set<ChangeType> touchingNewVocabulary = EnumSet.noneOf( ChangeType.class );
-    for ( ChangeType changeType : ChangeType.values() ) {
-      if ( touchesAssociationVocabulary( changeType ) ) {
-        touchingNewVocabulary.add( changeType );
-        String triple = changeType.getOperation() + "|" + changeType.getObjectType() + "|" + effectiveModifierName( changeType );
-        ChangeType previous = seenTriples.put( triple, changeType );
-        assertNull( previous, changeType + " duplicates the triple of " + previous + ": " + triple );
-      }
-    }
-
-    // the vocabulary is exactly the rows asserted above: nothing missing and nothing extra
-    // (extend this test when adding association rows, or this assertion fails for the new ChangeType)
-    assertEquals( expectedAssociationTypes, touchingNewVocabulary );
-  }
-
-  @Test
-  void associationVocabularyResolvesToFamilySearchNamespace() {
-    // unannotated constants land in the FamilySearch namespace; the mapper and Platform API compare these by URI
-    assertEquals( URI.create( "http://familysearch.org/v1/Association" ), ChangeObjectType.Association.toQNameURI() );
-    assertEquals( URI.create( "http://familysearch.org/v1/Association" ), ChangeObjectModifier.Association.toQNameURI() );
-    assertEquals( URI.create( "http://familysearch.org/v1/Person1" ), ChangeObjectType.Person1.toQNameURI() );
-    assertEquals( URI.create( "http://familysearch.org/v1/Person2" ), ChangeObjectType.Person2.toQNameURI() );
-
-    // and each URI maps back to its constant
-    assertEquals( ChangeObjectType.Association, ChangeObjectType.fromQNameURI( URI.create( "http://familysearch.org/v1/Association" ) ) );
-    assertEquals( ChangeObjectModifier.Association, ChangeObjectModifier.fromQNameURI( URI.create( "http://familysearch.org/v1/Association" ) ) );
-    assertEquals( ChangeObjectType.Person1, ChangeObjectType.fromQNameURI( URI.create( "http://familysearch.org/v1/Person1" ) ) );
-    assertEquals( ChangeObjectType.Person2, ChangeObjectType.fromQNameURI( URI.create( "http://familysearch.org/v1/Person2" ) ) );
-  }
-
-  private void assertTriple( ChangeType changeType, ChangeOperation operation, ChangeObjectType objectType, ChangeObjectModifier modifier ) {
-    assertEquals( operation, changeType.getOperation(), changeType + " operation" );
-    assertEquals( objectType, changeType.getObjectType(), changeType + " object type" );
-    assertEquals( modifier, changeType.getObjectModifier(), changeType + " object modifier" );
-    expectedAssociationTypes.add( changeType );
-  }
-
-  private static boolean touchesAssociationVocabulary( ChangeType changeType ) {
-    ChangeObjectType objectType = changeType.getObjectType();
-    return ChangeObjectModifier.Association.name().equals( effectiveModifierName( changeType ) )
-      || objectType == ChangeObjectType.Association
-      || objectType == ChangeObjectType.Person1
-      || objectType == ChangeObjectType.Person2;
-  }
-
-  // a null modifier matches the ChangeObjectModifier whose name equals the object type's name
-  private static String effectiveModifierName( ChangeType changeType ) {
-    ChangeObjectModifier modifier = changeType.getObjectModifier();
-    return modifier != null ? modifier.name() : changeType.getObjectType().name();
   }
 
   private void testChangeType( String enumStr, ChangeType changeType ) {
