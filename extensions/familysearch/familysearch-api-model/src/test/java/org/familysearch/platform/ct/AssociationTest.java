@@ -9,7 +9,6 @@ import org.gedcomx.Gedcomx;
 import org.gedcomx.common.ResourceReference;
 import org.gedcomx.common.URI;
 import org.gedcomx.conclusion.Relationship;
-import org.gedcomx.rt.GedcomNamespaceManager;
 import org.gedcomx.rt.json.GedcomJacksonModule;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
