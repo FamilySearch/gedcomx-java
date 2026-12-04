@@ -76,17 +76,17 @@ public enum ChangeObjectType implements ControlledVocabulary {
   Person2,
 
   /**
-   * The Parent1 in a couple-child relationship was changed.
+   * The Parent1 in a parent-child relationship was changed.
    */
   Parent1,
 
   /**
-   * The Parent2 in a couple-child relationship was changed.
+   * The Parent2 in a parent-child relationship was changed.
    */
   Parent2,
 
   /**
-   * The child in a couple-child relationship was changed.
+   * The child in a parent-child relationship was changed.
    */
   Child,
 

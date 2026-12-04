@@ -1,7 +1,6 @@
 package org.familysearch.platform.ct;
 
 import java.util.Collection;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.LinkedList;
@@ -11,7 +10,6 @@ import org.junit.jupiter.api.Test;
 class ChangeTypeTest {
 
   private Collection<ChangeType> typesTested;
-  private Set<ChangeType> expectedAssociationTypes;
 
   @Test
   void it() {
