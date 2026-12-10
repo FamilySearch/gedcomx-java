@@ -51,6 +51,11 @@ public enum ChangeObjectType implements ControlledVocabulary {
   ChildAndParentsRelationship,
 
   /**
+   * An association relationship was changed.
+   */
+  Association,
+
+  /**
    * The Spouse1 in a couple relationship was changed.
    */
   Spouse1,
@@ -61,17 +66,27 @@ public enum ChangeObjectType implements ControlledVocabulary {
   Spouse2,
 
   /**
-   * The Parent1 in a couple-child relationship was changed.
+   * The Person1 in an association relationship was changed.
+   */
+  Person1,
+
+  /**
+   * The Person2 in an association relationship was changed.
+   */
+  Person2,
+
+  /**
+   * The Parent1 in a parent-child relationship was changed.
    */
   Parent1,
 
   /**
-   * The Parent2 in a couple-child relationship was changed.
+   * The Parent2 in a parent-child relationship was changed.
    */
   Parent2,
 
   /**
-   * The child in a couple-child relationship was changed.
+   * The child in a parent-child relationship was changed.
    */
   Child,
 

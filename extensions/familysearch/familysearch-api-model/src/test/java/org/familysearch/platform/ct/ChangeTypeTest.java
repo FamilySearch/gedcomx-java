@@ -202,6 +202,23 @@ class ChangeTypeTest {
     testChangeType( "Child and Parents Note Added", ChangeType.ADD_CHILD_PARENTS_NOTE);
     testChangeType( "Child and Parents Note Changed", ChangeType.EDIT_CHILD_PARENTS_NOTE);
     testChangeType( "Child and Parents Note Removed", ChangeType.DELETE_CHILD_PARENTS_NOTE);
+    testChangeType( "Association Relationship Created", ChangeType.CREATE_ASSOCIATION_RELATIONSHIP );
+    testChangeType( "Association Relationship Updated", ChangeType.UPDATE_ASSOCIATION_RELATIONSHIP );
+    testChangeType( "Association Relationship Removed", ChangeType.DELETE_ASSOCIATION_RELATIONSHIP );
+    testChangeType( "Association Relationship Restored", ChangeType.UNTOMBSTONE_ASSOCIATION_RELATIONSHIP );
+    testChangeType( "Person1 Added", ChangeType.ADD_PERSON1 );
+    testChangeType( "Person1 Changed", ChangeType.EDIT_PERSON1 );
+    testChangeType( "Person2 Added", ChangeType.ADD_PERSON2 );
+    testChangeType( "Person2 Changed", ChangeType.EDIT_PERSON2 );
+    testChangeType( "Association Fact Added", ChangeType.ADD_ASSOCIATION_FACT );
+    testChangeType( "Association Fact Changed", ChangeType.EDIT_ASSOCIATION_FACT );
+    testChangeType( "Association Fact Removed", ChangeType.DELETE_ASSOCIATION_FACT );
+    testChangeType( "Association Source Reference Added", ChangeType.ADD_ASSOCIATION_SOURCE_REFERENCE );
+    testChangeType( "Association Source Reference Changed", ChangeType.EDIT_ASSOCIATION_SOURCE_REFERENCE );
+    testChangeType( "Association Source Reference Removed", ChangeType.DELETE_ASSOCIATION_SOURCE_REFERENCE );
+    testChangeType( "Association Note Added", ChangeType.ADD_ASSOCIATION_NOTE );
+    testChangeType( "Association Note Changed", ChangeType.EDIT_ASSOCIATION_NOTE );
+    testChangeType( "Association Note Removed", ChangeType.DELETE_ASSOCIATION_NOTE );
   }
 
   private void testChangeType( String enumStr, ChangeType changeType ) {
